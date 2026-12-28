@@ -1,6 +1,6 @@
 # Mark_Make_website
 
-Official business website for **Mark Make Computers** (Bazaar, Dharmapuri, Tamil Nadu) — 30+ years of wholesale computers, Lenovo / Dell / HP laptops, Epson & Canon printers, 12A / 88A / Samsung toner cartridges, original ink bottles, accessories, government office & private school IT supply, and CP PLUS / Hikvision / Dahua CCTV solutions.
+Official business website for **Mark Make Computers** (Bazaar, Dharmapuri, Tamil Nadu) — 30+ years of wholesale computers, Lenovo / Dell / HP laptops, Epson & Canon printers, 12A / 88A / Samsung toner cartridges, orginal ink bottles, accessories, government office & private school IT supply, and CP PLUS / Hikvision / Dahua CCTV solutions.
 
 ## Tech Stack
 - **Frontend:** React 19 + TypeScript + Vite + Tailwind CSS v4
