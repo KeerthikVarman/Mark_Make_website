@@ -1,0 +1,26 @@
+# Mark Make Computers — Robots & AI Crawler Policy
+# Allow search engines and generative/answer engine bots explicitly
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Update domain to your final live URL before deployment
+Sitemap: https://markmakecomputers.in/sitemap.xml

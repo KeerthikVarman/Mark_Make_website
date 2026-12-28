@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --color-forest: #0f3d2e;
+  --color-forest-hover: #14533e;
+  --color-forest-deep: #0b2b21;
+  --color-sage-tint: #edf5f1;
+  --color-sage-band: #f1f5f3;
+  --color-alabaster: #f7f8fa;
+  --color-line: #dce3df;
+  --color-ink: #141a18;
+  --color-ink-muted: #4b5652;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-alabaster);
+    color-scheme: light;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Soft neutral studio backdrop for product 3D viewers */
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9eeec 100%);
+  --poster-color: #f1f5f3;
+  touch-action: pan-y;
+}
+
+model-viewer:focus-visible {
+  outline: 2px solid #0f3d2e;
+  outline-offset: 2px;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}

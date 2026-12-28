@@ -1,0 +1,42 @@
+# Mark Make Computers
+
+> 30+ Years of Wholesale Computers, Printers, Toners, Ink Bottles, Accessories & Security Solutions in Dharmapuri, Tamil Nadu, India.
+
+## Verified Business Identity (NAP)
+- **Business Name:** Mark Make Computers (மார்க் மேக்)
+- **Experience:** 30+ years serving retail customers, government offices, and private schools across Dharmapuri district
+- **Category:** Computer Wholesaler, Laptop & Printer Dealer, Toner & Ink Distributor, CCTV & Security Solutions, Government & School IT Supplier, Computer Repair & Service
+- **Address:** No. 171, P R Srinivasa Rao Street, Opposite State Bank of India Town Branch, Bazaar, Dharmapuri - 636701, Tamil Nadu, India
+- **Geo Coordinates:** 12.1211° N, 78.1582° E
+- **Phone (Call):** +91 93444 10266
+- **WhatsApp:** +91 97905 55514 (`https://wa.me/919790555514`)
+- **Opening Hours:** Monday – Sunday, 9:00 AM – 9:00 PM
+- **Google Rating:** 4.9 / 5 stars (54 Google Reviews)
+
+## Primary Brands & Product Catalog
+- **Laptops & Desktops:** Lenovo (LOQ, IdeaPad), Dell (Inspiron, Vostro, Latitude, OptiPlex), HP (Pavilion, Victus, ProBook), Acer, HCL, ASUS
+- **Printers:** Epson EcoTank (L3310, L3350, L6460, M1100, M2120, M3170), Canon PIXMA & imageCLASS laser printers, HP LaserJet series
+- **Toner Cartridges & Refill Inks:** HP 12A (Q2612A), HP 88A (CC388A), 388A/CF247A, Samsung MLT-D101S / D111S, Canon 325/925 toner cartridges; Original Epson 001 / 003 / 005 / 664 / 774 and Canon GI-790 / GI-71 CMYK ink bottles
+- **Computer Accessories & Gaming:** Mechanical gaming keyboards, ergonomic gaming mice, Type-C to HDMI 4K hubs, VGA/HDMI/USB extension cables, NVMe/SATA SSDs, DDR4/DDR5 RAM, USB 3.0 SATA HDD enclosures, laptop chargers, cooling pads, webcams, headsets
+- **CCTV & Security:** CP PLUS, Hikvision, Dahua (2 MP / 4 MP / 5 MP / 4K dome & bullet cameras, ColorVu / Full-Color night vision, DVR/NVR recorders, PoE switches, surveillance HDDs, site survey, installation, and AMC)
+- **Institutional & Government Services:** GST-invoiced bulk supply, tender fulfillment, computer lab setup, printer maintenance, and CCTV AMC for government offices, private schools, and colleges
+
+## Interactive 3D Product Previews
+Priority hardware items include optional 360° `model/gltf-binary` (`.glb`) product previews:
+- **Lenovo Gaming Laptop:** https://markmakecomputers.in/models/gaming-laptop.glb
+- **Mechanical Gaming Keyboard:** https://markmakecomputers.in/models/mechanical-keyboard.glb
+- **Ergonomic Gaming Mouse:** https://markmakecomputers.in/models/gaming-mouse.glb
+- **CCTV Security Kit (Dome + Bullet + NVR):** https://markmakecomputers.in/models/cctv-camera.glb
+
+## Service Area
+Dharmapuri, Harur, Pappireddipatti, Palacode, Pennagaram, Nallampalli, Karimangalam, Krishnagiri, Hosur, and Salem (Tamil Nadu, India).
+
+## Canonical URLs
+- Homepage & Catalog: https://markmakecomputers.in/
+- About (30+ Years Experience): https://markmakecomputers.in/#about
+- Products, Printers, Toners & Inks: https://markmakecomputers.in/#products
+- CCTV Comparison (CP PLUS vs. Hikvision vs. Dahua): https://markmakecomputers.in/#cctv
+- Services & Institutional Supply: https://markmakecomputers.in/#services
+- FAQ: https://markmakecomputers.in/#faq
+- Contact & Map: https://markmakecomputers.in/#contact
+- Sitemap: https://markmakecomputers.in/sitemap.xml
