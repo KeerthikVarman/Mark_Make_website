@@ -3,23 +3,23 @@
 @theme {
   --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
-  --color-forest: #0f3d2e;
-  --color-forest-hover: #14533e;
-  --color-forest-deep: #0b2b21;
-  --color-sage-tint: #edf5f1;
-  --color-sage-band: #f1f5f3;
-  --color-alabaster: #f7f8fa;
-  --color-line: #dce3df;
-  --color-ink: #141a18;
-  --color-ink-muted: #4b5652;
+  --color-navy: #0b1f3a;
+  --color-navy-deep: #071529;
+  --color-tech-blue: #1d4ed8;
+  --color-tech-blue-hover: #1e40af;
+  --color-blue-soft: #eff6ff;
+  --color-sage-studio: #f1f5f3;
+  --color-brand-green: #16a34a;
+  --color-brand-green-dark: #15803d;
+  --color-green-soft: #edf7f1;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-alabaster);
+    color: #0f172a;
+    background-color: #f8fafc;
     color-scheme: light;
   }
 
@@ -29,7 +29,7 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
-    color: var(--color-ink);
+    color: #0b1f3a;
   }
 
   section[id] {
@@ -37,17 +37,17 @@
   }
 }
 
-/* Soft neutral studio backdrop for product 3D viewers */
+/* Consistent light sage-grey (#F1F5F3) studio backdrop for 360° 3D viewers */
 model-viewer {
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9eeec 100%);
+  background-color: #f1f5f3;
   --poster-color: #f1f5f3;
   touch-action: pan-y;
 }
 
 model-viewer:focus-visible {
-  outline: 2px solid #0f3d2e;
+  outline: 2px solid #1d4ed8;
   outline-offset: 2px;
 }
 
@@ -57,4 +57,46 @@ details summary::-webkit-details-marker {
 
 details[open] .faq-chevron {
   transform: rotate(180deg);
+}
+
+/* Smooth infinite right-to-left marquees */
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.cctv-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 44s linear infinite;
+  will-change: transform;
+}
+
+.cctv-carousel-wrapper:hover .cctv-carousel-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .cctv-carousel-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
 }

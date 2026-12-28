@@ -1,6 +1,6 @@
 # Mark Make Computers
 
-> 30+ Years of Wholesale Computers, Printers, Toners, Ink Bottles, Accessories & Security Solutions in Dharmapuri, Tamil Nadu, India.
+> Mark Make Computers is a wholesale IT showroom located in Bazaar, Dharmapuri (opposite SBI Town Branch), with over 30 years of experience offering computers, laptops, printers, printer supplies, biometric devices, and CCTV solutions from leading brands to government offices, educational institutions, businesses, and individual customers.
 
 ## Verified Business Identity (NAP)
 - **Business Name:** Mark Make Computers (மார்க் மேக்)
@@ -21,12 +21,18 @@
 - **CCTV & Security:** CP PLUS, Hikvision, Dahua (2 MP / 4 MP / 5 MP / 4K dome & bullet cameras, ColorVu / Full-Color night vision, DVR/NVR recorders, PoE switches, surveillance HDDs, site survey, installation, and AMC)
 - **Institutional & Government Services:** GST-invoiced bulk supply, tender fulfillment, computer lab setup, printer maintenance, and CCTV AMC for government offices, private schools, and colleges
 
-## Interactive 3D Product Previews
-Priority hardware items include optional 360° `model/gltf-binary` (`.glb`) product previews:
-- **Lenovo Gaming Laptop:** https://markmakecomputers.in/models/gaming-laptop.glb
-- **Mechanical Gaming Keyboard:** https://markmakecomputers.in/models/mechanical-keyboard.glb
-- **Ergonomic Gaming Mouse:** https://markmakecomputers.in/models/gaming-mouse.glb
-- **CCTV Security Kit (Dome + Bullet + NVR):** https://markmakecomputers.in/models/cctv-camera.glb
+## Interactive 360° Product Previews (glTF 2.0 `.glb`)
+Every major hardware category supports on-demand mouse/touch 360° rotation, auto-rotate, zoom, and reset controls:
+- Desktops: `https://markmakecomputers.in/models/desktop-pc.glb`
+- Laptops: `https://markmakecomputers.in/models/gaming-laptop.glb`, `https://markmakecomputers.in/models/business-laptop.glb`
+- Graphics Cards: `https://markmakecomputers.in/models/rtx-gpu.glb`
+- Monitors: `https://markmakecomputers.in/models/monitor-24.glb`
+- Printers: `https://markmakecomputers.in/models/printer-ecotank.glb`, `https://markmakecomputers.in/models/printer-laser.glb`
+- Toners & Inks: `https://markmakecomputers.in/models/toner-cartridge.glb`, `https://markmakecomputers.in/models/ink-bottles.glb`
+- CCTV Cameras: `https://markmakecomputers.in/models/cctv-camera.glb`
+- Keyboards & Mice: `https://markmakecomputers.in/models/mechanical-keyboard.glb`, `https://markmakecomputers.in/models/gaming-mouse.glb`
+- Accessories: `https://markmakecomputers.in/models/usb-hub-ssd.glb`
+- Networking: `https://markmakecomputers.in/models/wifi-router.glb`
 
 ## Service Area
 Dharmapuri, Harur, Pappireddipatti, Palacode, Pennagaram, Nallampalli, Karimangalam, Krishnagiri, Hosur, and Salem (Tamil Nadu, India).

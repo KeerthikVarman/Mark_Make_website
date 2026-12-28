@@ -551,12 +551,246 @@ def build_store_showroom(path: Path) -> None:
     g.save_glb(path)
 
 
+def build_desktop_pc(path: Path) -> None:
+    g = GlbBuilder()
+    chassis = g.material("TowerDark", (0.09, 0.12, 0.16, 1), metallic=0.65, roughness=0.35)
+    interior = g.material("TowerInner", (0.05, 0.07, 0.10, 1), metallic=0.35, roughness=0.55)
+    glass = g.material("TemperedGlass", (0.14, 0.22, 0.34, 0.28), metallic=0.1, roughness=0.08)
+    blue_led = g.material("BlueLED", (0.14, 0.45, 0.96, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.42, 0.92))
+    green_led = g.material("GreenLED", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.08, 0.58, 0.25))
+    metal = g.material("BrushedMetal", (0.55, 0.58, 0.62, 1), metallic=0.85, roughness=0.25)
+
+    g.add_box("FootFL", (-0.08, 0.015, 0.18), (0.035, 0.03, 0.05), metal)
+    g.add_box("FootFR", (0.08, 0.015, 0.18), (0.035, 0.03, 0.05), metal)
+    g.add_box("FootBL", (-0.08, 0.015, -0.18), (0.035, 0.03, 0.05), metal)
+    g.add_box("FootBR", (0.08, 0.015, -0.18), (0.035, 0.03, 0.05), metal)
+    # Main tower frame
+    g.add_box("RightPanel", (0.105, 0.255, 0), (0.015, 0.45, 0.44), chassis)
+    g.add_box("TopPanel", (0, 0.475, 0), (0.22, 0.02, 0.44), chassis)
+    g.add_box("BotPanel", (0, 0.038, 0), (0.22, 0.02, 0.44), chassis)
+    g.add_box("BackPanel", (0, 0.255, -0.212), (0.22, 0.45, 0.018), chassis)
+    g.add_box("FrontBezel", (0, 0.255, 0.212), (0.22, 0.45, 0.02), chassis)
+    g.add_box("FrontMesh", (0, 0.255, 0.224), (0.16, 0.37, 0.008), interior)
+    g.add_box("FrontLED", (-0.085, 0.255, 0.226), (0.008, 0.36, 0.006), blue_led)
+    g.add_box("PowerBtn", (0.06, 0.486, 0.17), (0.018, 0.008, 0.018), green_led)
+    # Front 3 RGB fan rings
+    for fy in (0.14, 0.255, 0.37):
+        g.add_cylinder(f"FrontFan_{fy}", (0, fy, 0.205), 0.052, 0.016, blue_led, axis="z", segments=20)
+    # Internal motherboard, GPU, RAM & PSU shroud
+    g.add_box("PSUShroud", (-0.01, 0.09, -0.02), (0.19, 0.09, 0.38), interior)
+    g.add_box("Motherboard", (0.082, 0.28, -0.05), (0.012, 0.28, 0.24), interior)
+    g.add_box("CoolerBlock", (0.03, 0.34, -0.06), (0.09, 0.09, 0.09), metal)
+    g.add_box("CoolerRing", (-0.016, 0.34, -0.06), (0.006, 0.072, 0.072), green_led)
+    g.add_box("RAM1", (0.055, 0.34, 0.02), (0.036, 0.10, 0.008), blue_led)
+    g.add_box("RAM2", (0.055, 0.34, 0.036), (0.036, 0.10, 0.008), blue_led)
+    g.add_box("GPUCard", (0.005, 0.21, -0.03), (0.11, 0.036, 0.27), chassis)
+    g.add_box("GPUEdge", (-0.051, 0.21, -0.03), (0.005, 0.012, 0.22), green_led)
+    g.add_box("GlassSide", (-0.108, 0.255, 0), (0.006, 0.43, 0.42), glass)
+    g.save_glb(path)
+
+
+def build_business_laptop(path: Path) -> None:
+    g = GlbBuilder()
+    silver = g.material("AlumSilver", (0.76, 0.79, 0.82, 1), metallic=0.82, roughness=0.28)
+    navy_deck = g.material("NavySlate", (0.11, 0.15, 0.22, 1), metallic=0.35, roughness=0.52)
+    screen = g.material("ScreenNavy", (0.06, 0.14, 0.28, 1), metallic=0.15, roughness=0.16, emissive=(0.04, 0.15, 0.36))
+    accent = g.material("BlueAccent", (0.14, 0.45, 0.96, 1), metallic=0.1, roughness=0.22, emissive=(0.10, 0.35, 0.82))
+    key_mat = g.material("KeyMat", (0.16, 0.19, 0.24, 1), metallic=0.12, roughness=0.6)
+
+    g.add_box("Base", (0, 0.012, 0.11), (0.34, 0.016, 0.23), silver)
+    g.add_box("Deck", (0, 0.021, 0.11), (0.326, 0.003, 0.216), navy_deck)
+    g.add_box("Trackpad", (0, 0.023, 0.175), (0.115, 0.0015, 0.068), silver)
+    for r in range(5):
+        for c in range(12):
+            g.add_box(f"BKey_{r}_{c}", (-0.132 + c * 0.024, 0.025, 0.048 + r * 0.02), (0.019, 0.004, 0.015), key_mat)
+    pivot = (0, 0.022, 0.005)
+    tilt = -0.32
+    g.add_cylinder("Hinge", (0, 0.021, 0.005), 0.007, 0.25, silver, axis="x")
+    g.add_box("Lid", (0, 0.134, 0.001), (0.34, 0.22, 0.006), silver, rot_x=tilt, pivot=pivot)
+    g.add_box("Bezel", (0, 0.134, 0.0048), (0.33, 0.21, 0.002), navy_deck, rot_x=tilt, pivot=pivot)
+    g.add_box("Display", (0, 0.137, 0.0062), (0.314, 0.188, 0.0015), screen, rot_x=tilt, pivot=pivot)
+    g.add_box("DisplayBar", (0, 0.137, 0.0075), (0.16, 0.014, 0.001), accent, rot_x=tilt, pivot=pivot)
+    g.save_glb(path)
+
+
+def build_rtx_gpu(path: Path) -> None:
+    g = GlbBuilder()
+    shroud = g.material("GPUShroud", (0.11, 0.14, 0.18, 1), metallic=0.62, roughness=0.34)
+    metal = g.material("GPUMetal", (0.58, 0.62, 0.67, 1), metallic=0.88, roughness=0.24)
+    fins = g.material("HeatsinkFins", (0.42, 0.46, 0.50, 1), metallic=0.82, roughness=0.32)
+    gold = g.material("PCIeGold", (0.85, 0.68, 0.22, 1), metallic=0.92, roughness=0.2)
+    pcb = g.material("PCB", (0.06, 0.14, 0.12, 1), metallic=0.2, roughness=0.65)
+    blue_led = g.material("BlueStrip", (0.14, 0.45, 0.96, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.42, 0.94))
+    green_led = g.material("GreenStrip", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.08, 0.58, 0.25))
+
+    # Main triple-fan shroud & backplate
+    g.add_box("Body", (0, 0.075, 0), (0.33, 0.052, 0.135), shroud)
+    g.add_box("Backplate", (0, 0.104, 0), (0.328, 0.005, 0.132), metal)
+    g.add_box("Heatsink", (0, 0.066, 0), (0.31, 0.03, 0.12), fins)
+    g.add_box("PCB", (0, 0.096, -0.004), (0.30, 0.004, 0.12), pcb)
+    g.add_box("PCIeTab", (-0.06, 0.096, -0.071), (0.11, 0.004, 0.016), gold)
+    g.add_box("IOBracket", (-0.172, 0.076, -0.005), (0.014, 0.058, 0.148), metal)
+    g.add_box("FrontAccent", (0, 0.076, 0.069), (0.28, 0.010, 0.004), blue_led)
+    g.add_box("TopAccent", (0.08, 0.108, 0.042), (0.09, 0.004, 0.010), green_led)
+    # 3 Cooling fans along bottom shroud
+    for fx in (-0.105, 0.0, 0.105):
+        g.add_cylinder(f"FanRing_{fx}", (fx, 0.048, 0), 0.044, 0.008, metal, segments=24)
+        g.add_cylinder(f"FanHub_{fx}", (fx, 0.046, 0), 0.016, 0.010, shroud, segments=18)
+    g.save_glb(path)
+
+
+def build_monitor_24(path: Path) -> None:
+    g = GlbBuilder()
+    body = g.material("MonDark", (0.09, 0.12, 0.16, 1), metallic=0.45, roughness=0.38)
+    stand = g.material("MonStand", (0.58, 0.62, 0.66, 1), metallic=0.82, roughness=0.26)
+    screen = g.material("MonScreen", (0.06, 0.14, 0.28, 1), metallic=0.12, roughness=0.14, emissive=(0.05, 0.18, 0.40))
+    accent = g.material("MonGreen", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.08, 0.56, 0.24))
+
+    g.add_box("BasePlate", (0, 0.008, 0.02), (0.24, 0.014, 0.18), stand)
+    g.add_box("Neck", (0, 0.16, -0.045), (0.046, 0.30, 0.028), stand, rot_x=0.10)
+    g.add_box("MountHub", (0, 0.26, -0.03), (0.11, 0.11, 0.024), body)
+    g.add_box("BackShell", (0, 0.27, -0.012), (0.54, 0.315, 0.022), body)
+    g.add_box("DisplayPanel", (0, 0.27, 0.001), (0.526, 0.300, 0.004), screen)
+    g.add_box("ScreenAccent", (0, 0.27, 0.004), (0.26, 0.022, 0.002), accent)
+    g.add_box("ChinLED", (0.22, 0.118, 0.002), (0.022, 0.004, 0.004), accent)
+    g.save_glb(path)
+
+
+def build_printer_ecotank(path: Path) -> None:
+    g = GlbBuilder()
+    body = g.material("PrinterBody", (0.11, 0.13, 0.17, 1), metallic=0.25, roughness=0.45)
+    dark = g.material("PrinterDark", (0.06, 0.08, 0.10, 1), metallic=0.2, roughness=0.55)
+    paper = g.material("PaperWhite", (0.96, 0.97, 0.98, 1), metallic=0.0, roughness=0.88)
+    cyan = g.material("TankCyan", (0.08, 0.58, 0.88, 1), metallic=0.1, roughness=0.25)
+    mag = g.material("TankMagenta", (0.86, 0.16, 0.48, 1), metallic=0.1, roughness=0.25)
+    yel = g.material("TankYellow", (0.95, 0.78, 0.12, 1), metallic=0.1, roughness=0.25)
+    led = g.material("PowerGreen", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.74, 0.32))
+
+    g.add_box("MainBody", (0, 0.085, 0), (0.37, 0.17, 0.31), body)
+    g.add_box("ScannerLid", (0, 0.178, -0.005), (0.372, 0.026, 0.312), dark)
+    g.add_box("ControlPanel", (0.0, 0.145, 0.162), (0.21, 0.055, 0.024), dark, rot_x=-0.38)
+    g.add_box("StatusLED", (0.075, 0.148, 0.176), (0.014, 0.008, 0.006), led)
+    g.add_box("OutputTray", (0, 0.052, 0.175), (0.22, 0.012, 0.11), dark)
+    g.add_box("PaperOut", (0, 0.062, 0.18), (0.19, 0.010, 0.10), paper)
+    g.add_box("RearPaperFeed", (0, 0.23, -0.135), (0.22, 0.12, 0.015), dark, rot_x=-0.22)
+    g.add_box("PaperIn", (0, 0.24, -0.122), (0.195, 0.11, 0.010), paper, rot_x=-0.22)
+    # Integrated right-front EcoTank windows
+    g.add_box("TankHousing", (0.145, 0.068, 0.158), (0.088, 0.095, 0.024), dark)
+    g.add_box("TankK", (0.115, 0.068, 0.171), (0.013, 0.065, 0.004), body)
+    g.add_box("TankC", (0.135, 0.068, 0.171), (0.013, 0.065, 0.004), cyan)
+    g.add_box("TankM", (0.155, 0.068, 0.171), (0.013, 0.065, 0.004), mag)
+    g.add_box("TankY", (0.175, 0.068, 0.171), (0.013, 0.065, 0.004), yel)
+    g.save_glb(path)
+
+
+def build_printer_laser(path: Path) -> None:
+    g = GlbBuilder()
+    shell = g.material("LaserShell", (0.22, 0.25, 0.29, 1), metallic=0.22, roughness=0.45)
+    trim = g.material("LaserDark", (0.09, 0.11, 0.14, 1), metallic=0.2, roughness=0.52)
+    paper = g.material("Paper", (0.96, 0.97, 0.98, 1), metallic=0.0, roughness=0.88)
+    led = g.material("ReadyGreen", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.75, 0.34))
+
+    g.add_box("Chassis", (0, 0.095, 0), (0.36, 0.19, 0.27), shell)
+    g.add_box("TopRecess", (0, 0.193, -0.01), (0.25, 0.014, 0.18), trim)
+    g.add_box("PaperStack", (0, 0.038, 0.145), (0.21, 0.035, 0.14), paper)
+    g.add_box("InputTray", (0, 0.014, 0.145), (0.24, 0.016, 0.16), trim)
+    g.add_box("BtnStrip", (-0.08, 0.194, 0.105), (0.10, 0.012, 0.036), trim)
+    g.add_box("ReadyLED", (-0.115, 0.201, 0.105), (0.012, 0.005, 0.012), led)
+    g.save_glb(path)
+
+
+def build_toner_cartridge(path: Path) -> None:
+    g = GlbBuilder()
+    body = g.material("CartridgeDark", (0.09, 0.11, 0.14, 1), metallic=0.35, roughness=0.45)
+    drum = g.material("OPCDrumCyan", (0.08, 0.56, 0.68, 1), metallic=0.82, roughness=0.16)
+    gear = g.material("GearWhite", (0.85, 0.87, 0.89, 1), metallic=0.15, roughness=0.55)
+    cap = g.material("AccentCap", (0.14, 0.45, 0.96, 1), metallic=0.15, roughness=0.35)
+
+    g.add_box("Hopper", (0, 0.052, -0.025), (0.31, 0.068, 0.088), body)
+    g.add_box("TopHandle", (0, 0.092, -0.02), (0.14, 0.016, 0.032), body)
+    g.add_cylinder("OPCDrum", (0, 0.044, 0.036), 0.022, 0.295, drum, axis="x", segments=28)
+    g.add_cylinder("LeftEnd", (-0.158, 0.05, 0.0), 0.042, 0.024, body, axis="x", segments=20)
+    g.add_cylinder("RightEnd", (0.158, 0.05, 0.0), 0.042, 0.024, cap, axis="x", segments=20)
+    g.add_cylinder("Gear1", (-0.174, 0.044, 0.036), 0.024, 0.012, gear, axis="x", segments=16)
+    g.add_cylinder("Gear2", (-0.174, 0.062, -0.022), 0.018, 0.012, gear, axis="x", segments=14)
+    g.save_glb(path)
+
+
+def build_ink_bottles(path: Path) -> None:
+    g = GlbBuilder()
+    plinth = g.material("Plinth", (0.90, 0.93, 0.91, 1), metallic=0.05, roughness=0.6)
+    colors = [
+        ("Cyan", (0.06, 0.62, 0.92, 1)),
+        ("Magenta", (0.86, 0.14, 0.50, 1)),
+        ("Yellow", (0.95, 0.78, 0.10, 1)),
+        ("Black", (0.09, 0.11, 0.13, 1)),
+    ]
+    g.add_box("Base", (0, 0.01, 0), (0.38, 0.02, 0.14), plinth)
+    for i, (cname, rgba) in enumerate(colors):
+        x = -0.125 + i * 0.083
+        mat = g.material(f"Ink_{cname}", rgba, metallic=0.1, roughness=0.22)
+        g.add_cylinder(f"Bottle_{cname}", (x, 0.085, 0), 0.031, 0.13, mat, segments=22)
+        g.add_cylinder(f"Shoulder_{cname}", (x, 0.16, 0), 0.031, 0.024, mat, radius_top=0.017, segments=22)
+        g.add_cylinder(f"Cap_{cname}", (x, 0.185, 0), 0.018, 0.028, mat, segments=20)
+        g.add_cylinder(f"Tip_{cname}", (x, 0.21, 0), 0.010, 0.024, mat, radius_top=0.004, segments=16)
+    g.save_glb(path)
+
+
+def build_usb_hub_ssd(path: Path) -> None:
+    g = GlbBuilder()
+    alum = g.material("AlumHub", (0.62, 0.65, 0.69, 1), metallic=0.86, roughness=0.26)
+    dark = g.material("SSDCase", (0.10, 0.12, 0.15, 1), metallic=0.58, roughness=0.38)
+    port = g.material("PortBlue", (0.14, 0.45, 0.96, 1), metallic=0.3, roughness=0.3)
+    led = g.material("LEDGreen", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.78, 0.34))
+
+    g.add_box("USBHubBody", (-0.06, 0.018, 0.04), (0.13, 0.022, 0.056), alum)
+    for px in (-0.10, -0.07, -0.04, -0.01):
+        g.add_box(f"Port_{px}", (px, 0.018, 0.069), (0.016, 0.009, 0.004), port)
+    g.add_cylinder("Cable", (-0.15, 0.016, 0.04), 0.004, 0.06, dark, axis="x", segments=12)
+    g.add_box("USBPlug", (-0.188, 0.016, 0.04), (0.024, 0.010, 0.014), alum)
+
+    g.add_box("SSDEnclosure", (0.065, 0.016, -0.045), (0.13, 0.020, 0.054), dark)
+    for rx in (-0.04, -0.02, 0.0, 0.02, 0.04):
+        g.add_box(f"Rib_{rx}", (0.065 + rx, 0.028, -0.045), (0.007, 0.005, 0.046), alum)
+    g.add_box("SSDLED", (0.12, 0.016, -0.017), (0.012, 0.005, 0.004), led)
+    g.save_glb(path)
+
+
+def build_wifi_router(path: Path) -> None:
+    g = GlbBuilder()
+    body = g.material("RouterNavy", (0.09, 0.13, 0.20, 1), metallic=0.35, roughness=0.40)
+    ant = g.material("AntennaMat", (0.12, 0.15, 0.20, 1), metallic=0.25, roughness=0.52)
+    blue_led = g.material("NetBlue", (0.14, 0.45, 0.96, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.46, 0.95))
+    green_led = g.material("NetGreen", (0.09, 0.64, 0.29, 1), metallic=0.1, roughness=0.2, emissive=(0.12, 0.72, 0.30))
+
+    g.add_box("Body", (0, 0.026, 0), (0.28, 0.036, 0.17), body)
+    g.add_box("TopVent", (0, 0.046, -0.01), (0.24, 0.006, 0.12), ant)
+    for lx in (-0.06, -0.03, 0.0, 0.03, 0.06):
+        mat = blue_led if lx <= 0 else green_led
+        g.add_box(f"LED_{lx}", (lx, 0.026, 0.087), (0.014, 0.005, 0.004), mat)
+    # 4 Dual-band antennas along rear edge
+    for ax in (-0.115, -0.04, 0.04, 0.115):
+        g.add_cylinder(f"AntBase_{ax}", (ax, 0.032, -0.092), 0.010, 0.028, ant, segments=14)
+        g.add_box(f"AntBlade_{ax}", (ax, 0.135, -0.098), (0.014, 0.20, 0.008), ant)
+    g.save_glb(path)
+
+
 def main() -> int:
     build_store_showroom(OUT_DIR / "mark-make-store.glb")
     build_gaming_laptop(OUT_DIR / "gaming-laptop.glb")
+    build_business_laptop(OUT_DIR / "business-laptop.glb")
+    build_desktop_pc(OUT_DIR / "desktop-pc.glb")
+    build_rtx_gpu(OUT_DIR / "rtx-gpu.glb")
+    build_monitor_24(OUT_DIR / "monitor-24.glb")
+    build_printer_ecotank(OUT_DIR / "printer-ecotank.glb")
+    build_printer_laser(OUT_DIR / "printer-laser.glb")
+    build_toner_cartridge(OUT_DIR / "toner-cartridge.glb")
+    build_ink_bottles(OUT_DIR / "ink-bottles.glb")
     build_mechanical_keyboard(OUT_DIR / "mechanical-keyboard.glb")
     build_gaming_mouse(OUT_DIR / "gaming-mouse.glb")
     build_cctv_camera(OUT_DIR / "cctv-camera.glb")
+    build_usb_hub_ssd(OUT_DIR / "usb-hub-ssd.glb")
+    build_wifi_router(OUT_DIR / "wifi-router.glb")
     return 0
 
 
